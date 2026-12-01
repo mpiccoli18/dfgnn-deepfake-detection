@@ -4,7 +4,10 @@ import torch.nn.functional as F
 
 
 class DropPath(nn.Module):
-    """Stochastic Depth / DropPath per sample (shown in Fig. 3)."""
+    """
+    Stochastic Depth / DropPath per sample.
+    """
+    
     def __init__(self, drop_prob: float = 0.0):
         super().__init__()
         self.drop_prob = drop_prob
@@ -30,11 +33,12 @@ def getKnnIdxs(x: torch.Tensor, k: int) -> torch.Tensor:
     """
     B, C, N = x.shape
     kEff = min(k, max(1, N - 1))
-    # Transpose to (B, N, C) for pairwise Euclidean distance
-    xTransposed = x.transpose(1, 2)  # (B, N, C)
+    
+    xTransposed = x.transpose(1, 2)  # Transpose to (B, N, C) for pairwise Euclidean distance
+    
     dist = torch.cdist(xTransposed, xTransposed, p=2.0)  # (B, N, N)
-    # Smallest distances (index 0 is self if N > 1)
-    _, idx = torch.topk(dist, k=kEff + (1 if N > 1 else 0), dim=-1, largest=False)
+    
+    _, idx = torch.topk(dist, k=kEff + (1 if N > 1 else 0), dim=-1, largest=False) # Smallest distances (index 0 is self if N > 1)
     if N > 1:
         idx = idx[:, :, 1:]  # exclude self
     return idx
@@ -42,7 +46,7 @@ def getKnnIdxs(x: torch.Tensor, k: int) -> torch.Tensor:
 
 class MRGraphConv2d(nn.Module):
     """
-    Max-Relative Graph Convolution (Eq. 3-6) operating on 2D patch grids.
+    Max-Relative Graph Convolution operating on 2D patch grids.
     g(y_i) = [y_i, max_{j in N(i)} (y_j - y_i)] followed by 1x1 Conv (L_update) + PReLU.
     """
     def __init__(self, channels: int, k: int = 9):
@@ -83,7 +87,7 @@ class MRGraphConv2d(nn.Module):
 
 class GraphNetBlock(nn.Module):
     """
-    GraphNet sub-block (Eq. 7 & Fig. 3):
+    GraphNet sub-block:
     X = GraphConv(Y * L_in) * L_out + Y
     """
     def __init__(self, channels: int, k: int = 9, drop_path: float = 0.0):
@@ -109,7 +113,7 @@ class GraphNetBlock(nn.Module):
 
 class FFNBlock(nn.Module):
     """
-    Feed-Forward Network sub-block (Eq. 8 & Fig. 3):
+    Feed-Forward Network sub-block:
     Z = sigma(X * L_1) * L_2 + X
     """
     def __init__(self, channels: int, hidden_ratio: int = 4, drop_path: float = 0.0):
@@ -129,7 +133,9 @@ class FFNBlock(nn.Module):
 
 
 class SequentialBlock(nn.Module):
-    """One Sequential Block = GraphNet + FFN (Fig. 3)."""
+    """
+    One Sequential Block = GraphNet + FFN.
+    """
     def __init__(self, channels: int, k: int = 9, hidden_ratio: int = 4, drop_path: float = 0.0):
         super().__init__()
         self.graph_net = GraphNetBlock(channels, k=k, drop_path=drop_path)
@@ -143,7 +149,7 @@ class SequentialBlock(nn.Module):
 
 class ImageToVisualEmbedding(nn.Module):
     """
-    Stem block (Section 3.2 & Fig. 2):
+    Stem block:
     3 Conv2D + BatchNorm2D + PReLU layers reducing spatial size from HxW to (H/4)x(W/4).
     """
     def __init__(self, in_channels: int = 3, out_channels: int = 80):
@@ -169,7 +175,10 @@ class ImageToVisualEmbedding(nn.Module):
 
 
 class DownsampleBlock(nn.Module):
-    """Downsampling layer between pyramid stages (Fig. 3 & Table 1)."""
+    """
+    Downsampling layer between pyramid stages.
+    """
+    
     def __init__(self, in_channels: int, out_channels: int):
         super().__init__()
         self.down = nn.Sequential(
@@ -183,7 +192,7 @@ class DownsampleBlock(nn.Module):
 
 class DFGNN(nn.Module):
     """
-    Full DFGNN Pyramid Architecture (Khalid et al., 2023 - Table 1).
+    Full DFGNN Pyramid Architecture.
     Default settings:
       - blocks = [2, 2, 6, 2]
       - channels = [80, 160, 400, 640]
@@ -226,7 +235,7 @@ class DFGNN(nn.Module):
 
         self.backbone = nn.Sequential(*stages)
 
-        # Classification head (Section 3.4 & Fig. 1)
+        # Classification head
         self.head = nn.Sequential(
             nn.AdaptiveAvgPool2d(1),
             nn.Conv2d(channels[-1], 1024, kernel_size=1, bias=True),
@@ -251,7 +260,7 @@ if __name__ == "__main__":
     total_params = sum(p.numel() for p in model.parameters()) / 1e6
     print(f"Total parameters: {total_params:.2f}M")
 
-    # Sanity check with both 128x128 (paper) and 64x64 (your Vul2Image tensors)
+    # Sanity check with both 128x128 (paper) and 64x64 (Vul2Image tensors)
     for size in (128, 64):
         dummy = torch.randn(4, 3, size, size)
         out = model(dummy)
