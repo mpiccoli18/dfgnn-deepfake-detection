@@ -96,12 +96,12 @@ def main():
     workers = 2
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    train_samples, test_samples = collect_samples(dataDir)
+    train_samples, test_samples = collectSamples(dataDir)
     print(f"Train samples: {len(train_samples)} | Test samples: {len(test_samples)}")
 
     # Create lazy datasets and DataLoaders to keep host RAM usage low
-    train_ds = FaceCropDataset(train_samples, img_size=imgSize, is_train=True)
-    test_ds = FaceCropDataset(test_samples, img_size=imgSize, is_train=False)
+    train_ds = FaceCropDataset(train_samples, imgSize=imgSize, isTraining=True)
+    test_ds = FaceCropDataset(test_samples, imgSize=imgSize, isTraining=False)
 
     train_loader = DataLoader(
         train_ds,

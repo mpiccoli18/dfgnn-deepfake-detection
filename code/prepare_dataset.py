@@ -41,20 +41,20 @@ def sampleVideoFrames(videoPath: Path, max_frames: int = 5):
 
 def extractFaces(inputDir: Path, outputDir: Path, maxVideos: int = 2000, framesXvideo: int = 5, imgSize: int = 128):
     """
-    Detect and save resized face crops from sampled frames of videos in `input_dir`.
+    Detect and save resized face crops from sampled frames of videos in `inputDir`.
     """
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    mtcnn = MTCNN(image_size=img_size, margin=16, keep_all=False, device=device)
+    mtcnn = MTCNN(image_size=imgSize, margin=16, keep_all=False, device=device)
     outputDir.mkdir(parents=True, exist_ok=True)
 
     # Cap the number of videos processed to keep disk usage and runtime light
-    videos = sorted(input_dir.rglob("*.mp4"))[:max_videos]
+    videos = sorted(inputDir.rglob("*.mp4"))[:maxVideos]
     saved = 0
 
     for video in videos:
         
-        frames = sample_video_frames(video, max_frames=framesXvideo)
+        frames = sampleVideoFrames(video, max_frames=framesXvideo)
         
         for fileIdx, imgPil in enumerate(frames):
         
@@ -98,6 +98,7 @@ if __name__ == "__main__":
         framesXvideo=frames,
         imgSize=imgSize,
     )
+
     extractFaces(
         fakeVideos,
         outputDir / "fake",

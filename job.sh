@@ -10,7 +10,7 @@ cd $PBS_O_WORKDIR
 
 echo "[+] Installing dependencies..."
 
-pip install torch torchvision numpy pandas scikit-learn tqdm gdown Pillow facenet-pytorch
+#pip install torch torchvision numpy pandas scikit-learn tqdm gdown Pillow facenet-pytorch opencv-python
 
 echo "[+] Preparing FaceForensics++ dataset..."
 

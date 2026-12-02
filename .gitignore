@@ -1,1 +1,3 @@
-input
+input/
+output/
+./code/__pycache__
