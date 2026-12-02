@@ -1,0 +1,7 @@
+[+] Installing dependencies...
+[+] Beginning DFGNN Algorithm...
+Total parameters: 25.93M
+Input (4, 3, 128, 128) -> Output (4, 2)
+Input (4, 3, 64, 64) -> Output (4, 2)
+[+] Finishing detecting deepfakes!
+[+] Finished the entire work
