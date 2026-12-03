@@ -1,5 +1,5 @@
 #!/bin/bash
-#PBS -l select=1:ncpus=1:mem=32gb:ngpus=1:gpu_type=V100
+#PBS -l select=1:ncpus=2:mem=32gb:ngpus=1:gpu_type=V100
 #PBS -l walltime=6:00:00
 #PBS -q shortGPUQ
 

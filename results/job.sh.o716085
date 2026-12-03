@@ -1,0 +1,14 @@
+[+] Installing dependencies...
+[+] Preparing FaceForensics++ dataset...
+[output/real] Saved 5000 face crops from 1000 videos.
+[output/fake] Saved 4997 face crops from 1000 videos.
+[+] Training DFGNN...
+Train samples: 7997 | Test samples: 2000
+Epoch 005/030 | Train Loss: 0.3203 | Test Acc: 88.45% | Test AUC: 0.9577  <-- best AUC
+Epoch 010/030 | Train Loss: 0.1851 | Test Acc: 93.30% | Test AUC: 0.9805  <-- best AUC
+Epoch 015/030 | Train Loss: 0.1340 | Test Acc: 90.55% | Test AUC: 0.9783
+Epoch 020/030 | Train Loss: 0.0969 | Test Acc: 93.55% | Test AUC: 0.9866  <-- best AUC
+Epoch 025/030 | Train Loss: 0.0881 | Test Acc: 95.30% | Test AUC: 0.9888  <-- best AUC
+Epoch 030/030 | Train Loss: 0.0562 | Test Acc: 94.20% | Test AUC: 0.9867
+[+] Finishing detecting deepfakes!
+[+] Finished the entire work

@@ -83,7 +83,7 @@ def extractFaces(inputDir: Path, outputDir: Path, maxVideos: int = 2000, framesX
 
 if __name__ == "__main__":
     
-    fakeVideos = Path("./input/manipulated_sequences/Deepfake/c23/videos")
+    fakeVideos = Path("./input/manipulated_sequences/Deepfakes/c23/videos")
     realVideos = Path("./input/original_sequences/youtube/c23/videos")
     outputDir = Path("./output")
     maxVideos = 2000

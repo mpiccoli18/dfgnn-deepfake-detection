@@ -88,9 +88,9 @@ def main():
     dataDir = Path("./output")
     checkpointPath = Path("./checkpoint")
     imgSize = 128
-    batchSize = 64
-    epochs = 30
-    lr = 2e-4
+    batchSize = 128
+    epochs = 100
+    learningRate = 0.0002
     decay = 0.05
     dropout = 0.6
     workers = 2
@@ -124,14 +124,14 @@ def main():
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.AdamW(
         model.parameters(),
-        lr=lr,
+        lr=learningRate,
         betas=(0.9, 0.999),
         weight_decay=decay,
     )
     scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=30, gamma=0.1)
 
     best_auc = -1.0
-    for epoch in range(1, args.epochs + 1):
+    for epoch in range(1, epochs + 1):
         model.train()
         running_loss = 0.0
 
@@ -152,15 +152,15 @@ def main():
         train_loss = running_loss / max(1, len(train_ds))
 
         # Periodically evaluate on the held-out split and checkpoint the best AUC
-        if epoch % 5 == 0 or epoch == args.epochs:
+        if epoch % 5 == 0 or epoch == epochs:
             acc, auc = evaluate(model, test_loader, device)
             improved = ""
             if not (auc != auc) and auc > best_auc:
                 best_auc = auc
-                torch.save(model.state_dict(), "dfgnn_ffpp_c40_best.pt")
+                torch.save(model.state_dict(), checkpointPath / "dfgnn_ffpp_c40_best.pt")
                 improved = "  <-- best AUC"
             print(
-                f"Epoch {epoch:03d}/{args.epochs:03d} | "
+                f"Epoch {epoch:03d}/{epochs:03d} | "
                 f"Train Loss: {train_loss:.4f} | Test Acc: {acc:.2f}% | Test AUC: {auc:.4f}{improved}"
             )
 
