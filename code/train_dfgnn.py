@@ -80,6 +80,40 @@ def evaluate(model, loader, device):
         auc = float("nan")
     return acc, auc
 
+@torch.no_grad()
+def sampleProbabilities(model, samples, imgSize: int, batchSize: int, workers: int, device):
+    """
+    Print per-image real/fake probabilities to stdout
+    """
+    
+    model.eval()
+    ds = FaceCropDataset(samples, imgSize=imgSize, isTraining=False)
+    loader = DataLoader(
+        ds,
+        batch_size=batchSize,
+        shuffle=False,  # Keep order aligned with `samples`
+        num_workers=workers,
+        pin_memory=(device.type == "cuda"),
+    )
+
+    print("\n[+] Per-image test probabilities (best checkpoint):")
+    print("imagePath | true | predicted | prob Real | prob Fake")
+
+    offset = 0
+    for x, _ in loader:
+        x = x.to(device, non_blocking=True)
+        logits = model(x)
+        probs = torch.softmax(logits, dim=-1).cpu()
+        preds = torch.argmax(logits, dim=-1).cpu()
+
+        for i in range(x.size(0)):
+            imgPath, trueLabel = samples[offset + i]
+            predLabel = int(preds[i].item())
+            probReal = float(probs[i, 0].item())
+            probFake = float(probs[i, 1].item())
+            print(f"{imgPath} | {trueLabel} | {predLabel} | {probReal:.6f} | {probFake:.6f}")
+
+        offset += x.size(0)
 
 def main():
     """
@@ -163,6 +197,10 @@ def main():
                 f"Epoch {epoch:03d}/{epochs:03d} | "
                 f"Train Loss: {train_loss:.4f} | Test Acc: {acc:.2f}% | Test AUC: {auc:.4f}{improved}"
             )
+    
+    if checkpointPath.exists():
+        model.load_state_dict(torch.load(checkpointPath / "dfgnn_ffpp_c40_best.pt", map_location=device))
+        sampleProbabilities(model=model, samples=test_samples, imgSize=imgSize, batchSize=batchSize, workers=workers, device=device)
 
 
 if __name__ == "__main__":

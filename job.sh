@@ -14,7 +14,7 @@ echo "[+] Installing dependencies..."
 
 echo "[+] Preparing FaceForensics++ dataset..."
 
-python ./code/prepare_dataset.py
+#python ./code/prepare_dataset.py
 
 echo "[+] Training DFGNN..."
 

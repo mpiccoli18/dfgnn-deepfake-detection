@@ -1,0 +1,26 @@
+[+] Installing dependencies...
+[+] Preparing FaceForensics++ dataset...
+[+] Training DFGNN...
+Train samples: 7997 | Test samples: 2000
+Epoch 005/100 | Train Loss: 0.3139 | Test Acc: 80.55% | Test AUC: 0.9321  <-- best AUC
+Epoch 010/100 | Train Loss: 0.1615 | Test Acc: 89.50% | Test AUC: 0.9669  <-- best AUC
+Epoch 015/100 | Train Loss: 0.1099 | Test Acc: 91.55% | Test AUC: 0.9773  <-- best AUC
+Epoch 020/100 | Train Loss: 0.1001 | Test Acc: 93.30% | Test AUC: 0.9784  <-- best AUC
+Epoch 025/100 | Train Loss: 0.0549 | Test Acc: 94.95% | Test AUC: 0.9886  <-- best AUC
+Epoch 030/100 | Train Loss: 0.0416 | Test Acc: 95.10% | Test AUC: 0.9887  <-- best AUC
+Epoch 035/100 | Train Loss: 0.0113 | Test Acc: 96.20% | Test AUC: 0.9925  <-- best AUC
+Epoch 040/100 | Train Loss: 0.0062 | Test Acc: 96.05% | Test AUC: 0.9931  <-- best AUC
+Epoch 045/100 | Train Loss: 0.0043 | Test Acc: 95.85% | Test AUC: 0.9929
+Epoch 050/100 | Train Loss: 0.0050 | Test Acc: 96.30% | Test AUC: 0.9932  <-- best AUC
+Epoch 055/100 | Train Loss: 0.0040 | Test Acc: 95.90% | Test AUC: 0.9926
+Epoch 060/100 | Train Loss: 0.0034 | Test Acc: 96.50% | Test AUC: 0.9930
+Epoch 065/100 | Train Loss: 0.0015 | Test Acc: 96.30% | Test AUC: 0.9933  <-- best AUC
+Epoch 070/100 | Train Loss: 0.0016 | Test Acc: 96.10% | Test AUC: 0.9935  <-- best AUC
+Epoch 075/100 | Train Loss: 0.0016 | Test Acc: 96.25% | Test AUC: 0.9928
+Epoch 080/100 | Train Loss: 0.0017 | Test Acc: 96.20% | Test AUC: 0.9933
+Epoch 085/100 | Train Loss: 0.0011 | Test Acc: 96.15% | Test AUC: 0.9930
+Epoch 090/100 | Train Loss: 0.0024 | Test Acc: 96.10% | Test AUC: 0.9932
+Epoch 095/100 | Train Loss: 0.0014 | Test Acc: 96.25% | Test AUC: 0.9933
+Epoch 100/100 | Train Loss: 0.0020 | Test Acc: 96.05% | Test AUC: 0.9928
+[+] Finishing detecting deepfakes!
+[+] Finished the entire work
