@@ -1,0 +1,17 @@
+[+] Installing dependencies...
+[+] Preparing FaceForensics++ dataset...
+=== vul2image_real (0) (n=1000) ===
+Modes: {'RGBA': 1000}
+Top (W, H) sizes: [((1446, 1553), 1000)]
+Mean RGB [0..1]: R=0.1400, G=0.1439, B=0.2185
+Std  RGB [0..1]: R=0.3462, G=0.3502, B=0.3892
+
+=== vul2image_fake (1) (n=1000) ===
+Modes: {'RGBA': 1000}
+Top (W, H) sizes: [((1446, 1553), 1000)]
+Mean RGB [0..1]: R=0.1420, G=0.1496, B=0.2747
+Std  RGB [0..1]: R=0.3483, G=0.3559, B=0.4071
+
+[+] Training DFGNN with Vul2Image data...
+[+] Finishing detecting deepfakes!
+[+] Finished the entire work

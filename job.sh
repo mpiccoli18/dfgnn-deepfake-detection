@@ -1,5 +1,5 @@
 #!/bin/bash
-#PBS -l select=1:ncpus=2:mem=32gb:ngpus=1:gpu_type=V100
+#PBS -l select=1:ncpus=2:mem=32gb:ngpus=1:gpu_type=RTXPRO6000
 #PBS -l walltime=6:00:00
 #PBS -q shortGPUQ
 
@@ -14,11 +14,11 @@ echo "[+] Installing dependencies..."
 
 echo "[+] Preparing FaceForensics++ dataset..."
 
-#python ./code/prepare_dataset.py
+#python ./tools/pixelDiff.py
 
-echo "[+] Training DFGNN..."
+echo "[+] Training DFGNN with Vul2Image data..."
 
-python ./code/train_dfgnn.py
+python ./code/train_dfgnn_vul2image.py
 
 echo "[+] Finishing detecting deepfakes!"
 

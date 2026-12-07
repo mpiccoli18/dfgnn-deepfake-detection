@@ -50,8 +50,8 @@ def collectSamples(dataDir: Path, seed: int = 42, trainRatio: float = 0.8):
     rng = random.Random(seed)
     rng.shuffle(allFiles)
 
-    split_idx = int(len(allFiles) * trainRatio)
-    return allFiles[:split_idx], allFiles[split_idx:]
+    splitIdx = int(len(allFiles) * trainRatio)
+    return allFiles[:splitIdx], allFiles[splitIdx:]
 
 @torch.no_grad()
 def evaluate(model, loader, device):
@@ -191,7 +191,7 @@ def main():
             improved = ""
             if not (auc != auc) and auc > best_auc:
                 best_auc = auc
-                torch.save(model.state_dict(), checkpointPath / "dfgnn_ffpp_c40_best.pt")
+                torch.save(model.state_dict(), checkpointPath / "dfgnn_vul2image.pt")
                 improved = "  <-- best AUC"
             print(
                 f"Epoch {epoch:03d}/{epochs:03d} | "

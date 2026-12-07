@@ -1,0 +1,20 @@
+[+] Installing dependencies...
+[+] Preparing FaceForensics++ dataset...
+[Full Image]
+  Real (0) mean RGBA: R=0.0149, G=0.0149, B=0.0149, A=0.0149
+  Fake (1) mean RGBA: R=0.0149, G=0.0149, B=0.0149, A=0.0149
+  |Fake - Real| delta: R=0.0000, G=0.0000, B=0.0000, A=0.0000
+[Outer 20px Border]
+  Real (0) mean RGBA: R=0.2835, G=0.2835, B=0.2835, A=0.2835
+  Fake (1) mean RGBA: R=0.2835, G=0.2835, B=0.2835, A=0.2835
+  |Fake - Real| delta: R=0.0000, G=0.0000, B=0.0000, A=0.0000
+[Inner Region]
+  Real (0) mean RGBA: R=0.0158, G=0.0158, B=0.0158, A=0.0158
+  Fake (1) mean RGBA: R=0.0158, G=0.0158, B=0.0158, A=0.0158
+  |Fake - Real| delta: R=0.0000, G=0.0000, B=0.0000, A=0.0000
+
+Saved normalized mean Blue difference map to checkpoint/blue_channel_diff.png (max delta=0.9920)
+ROC-AUC using mean Blue channel alone: 0.7106
+[+] Training DFGNN with Vul2Image data...
+[+] Finishing detecting deepfakes!
+[+] Finished the entire work
