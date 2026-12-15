@@ -1,3 +1,4 @@
+from typing import Optional
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
@@ -245,23 +246,47 @@ class DFGNN(nn.Module):
             nn.Conv2d(1024, num_classes, kernel_size=1, bias=True),
         )
 
+    def _tensor_summary(self, name: str, t: torch.Tensor) -> str:
+        tf = t.detach().float()
+        return (
+            f"{name}: shape={tuple(t.shape)} dtype={t.dtype} "
+            f"min={tf.min().item():.4g} max={tf.max().item():.4g} "
+            f"mean={tf.mean().item():.4g} std={tf.std().item():.4g} "
+            f"zeros={(tf == 0).float().mean().item():.2%} "
+            f"nan={torch.isnan(tf).sum().item()} inf={torch.isinf(tf).sum().item()}"
+        )
+
     def forwardFeatures(self, x: torch.Tensor) -> torch.Tensor:
         x = self.stem(x)
         x = self.backbone(x)
         return x
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = self.forwardFeatures(x)
-        logits = self.head(x).flatten(1)  # (B, num_classes)
-        return logits
+    def forward(
+            self,
+            x: torch.Tensor,
+            labels: Optional[torch.Tensor] = None,
+            debug_log: bool = False,
+            ablate_zero: bool = False,
+        ) -> torch.Tensor:
+            if debug_log:
+                print(f"[DEBUG DFGNN.forward] ablate_zero={ablate_zero!r} | " + self._tensor_summary("x", x))
+                if labels is not None and labels.shape[0] == x.shape[0]:
+                    for cls_val in (0, 1):
+                        mask = labels == cls_val
+                        if mask.any():
+                            print(
+                                f"[DEBUG DFGNN.forward] label={cls_val} (n={int(mask.sum().item())}) -> "
+                                + self._tensor_summary("x_cls", x[mask])
+                            )
+
+            if ablate_zero:
+                x = torch.zeros_like(x)
+
+            x = self.forwardFeatures(x)
+            logits = self.head(x).flatten(1)  # (B, num_classes)
+            return logits
 
 if __name__ == "__main__":
     model = DFGNN(in_channels=3, num_classes=2)
     total_params = sum(p.numel() for p in model.parameters()) / 1e6
     print(f"Total parameters: {total_params:.2f}M")
-
-    # Sanity check with both 128x128 (paper) and 64x64 (Vul2Image tensors)
-    for size in (128, 64):
-        dummy = torch.randn(4, 3, size, size)
-        out = model(dummy)
-        print(f"Input {(4, 3, size, size)} -> Output {tuple(out.shape)}")
